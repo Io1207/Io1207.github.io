@@ -739,7 +739,6 @@ function showToast(msg) {
 
 
 /* ── SUGGESTION: Custom Cursor — see suggestions.md (#5) ────── */
-/*
 (function initCustomCursor() {
   const cursor = document.getElementById('custom-cursor');
   if (!cursor) return;
@@ -748,10 +747,8 @@ function showToast(msg) {
     cursor.style.top  = e.clientY + 'px';
   });
 })();
-*/
 
 /* ── SUGGESTION: Mouse Trail — see suggestions.md (#6) ─────── */
-/*
 (function initMouseTrail() {
   const TRAIL_COUNT = 12;
   const trail = Array.from({ length: TRAIL_COUNT }, (_, i) => {
@@ -766,4 +763,3 @@ function showToast(msg) {
     trail.forEach(dot => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px'; });
   });
 })();
-*/
