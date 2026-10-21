@@ -1,583 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhilasha — Portfolio</title>
-  <link rel="icon" type="image/jpeg" href="images/favicon.jpg" />
-  <link rel="stylesheet" href="Style.css" />
-  <!-- Social share preview — add images/og-preview.jpg (1200×630 px recommended) for full effect -->
-  <meta property="og:title" content="Abhilasha — Portfolio" />
-  <meta property="og:description" content="CS undergrad at IIT Bombay. Building elegant, high-performance software." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/og-preview.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Abhilasha — Portfolio" />
-  <meta name="twitter:description" content="CS undergrad at IIT Bombay. Building elegant software." />
-  <meta name="twitter:image" content="images/og-preview.jpg" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhilasha Sharma Suman</title>
+<meta name="description" content="Abhilasha Sharma Suman — CSE undergraduate at IIT Bombay working on formal methods, compilers and systems for ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-<canvas id="bg-canvas"></canvas>
-
-<div id="app">
-
-  <!-- ══ Side Navigation ══════════════════════════════════════ -->
-  <nav class="sidenav" id="sidenav" aria-label="Site navigation">
-
-    <div class="sn-header">
-      <button class="sn-toggle" id="sn-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <button class="sn-logo" onclick="showPage('home')" aria-label="Go to home">AS<span>.</span></button>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="avatar" href="index.html" aria-label="Home">
+      <img src="photo.png" alt="Abhilasha Sharma Suman" width="160" height="160" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+      <span class="initials" aria-hidden="true">AS</span>
+    </a>
+    <div class="id">
+      <a class="name" href="index.html">Abhilasha Sharma Suman</a>
+      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
     </div>
-
-    <ul class="sn-links" role="list">
-      <li><button class="sn-btn" data-page="home" title="Home"> <span class="sn-icon">⌂</span><span class="sn-label">Home</span></button></li>
-      <li><button class="sn-btn" data-page="education" title="Education"> <span class="sn-icon">✦</span><span class="sn-label">Education</span></button></li>
-      <li><button class="sn-btn" data-page="experience" title="Experience"> <span class="sn-icon">◈</span><span class="sn-label">Experience</span></button></li>
-      <li><button class="sn-btn" data-page="projects" title="Projects"> <span class="sn-icon">◉</span><span class="sn-label">Projects</span></button></li>
-      <li><button class="sn-btn" data-page="gallery" title="Gallery"> <span class="sn-icon">⬡</span><span class="sn-label">Gallery</span></button></li>
-      <li><button class="sn-btn" data-page="hobbies" title="Hobbies"> <span class="sn-icon">✿</span><span class="sn-label">Hobbies</span></button></li>
-      <!-- <li><button class="sn-btn" data-page="writing"    title="Writing">    <span class="sn-icon">✎</span><span class="sn-label">Writing</span></button></li> -->
-      <li><button class="sn-btn" data-page="contact" title="Contact"> <span class="sn-icon">✉</span><span class="sn-label">Contact</span></button></li>
+    <nav aria-label="Pages">
+      <ul class="side-nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <!-- <li><a href="writing.html">Writing</a></li> -->
+        <li><a href="quotes.html">Quotes</a></li>
+      </ul>
+    </nav>
+    <ul class="side-links">
+      <li><a href="mailto:you@example.com">email</a></li>
+      <li><a href="https://github.com/io1207">github</a></li>
+      <li><a href="cv.pdf">cv</a></li>
     </ul>
-
-    <div class="sn-footer">
-      <button class="sn-btn sn-util" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
-        <span class="sn-icon">🌙</span><span class="sn-label">Theme</span>
-      </button>
-      <button class="sn-btn sn-util" id="cmd-trigger" title="Search (⌘K)" aria-label="Command palette">
-        <span class="sn-icon">⌘</span><span class="sn-label">Search</span>
-      </button>
-      <button class="sn-btn sn-util" id="nav-layout-to-top" title="Switch to top nav" aria-label="Switch to horizontal navigation">
-        <span class="sn-icon">⊟</span><span class="sn-label">Top nav</span>
-      </button>
-    </div>
-
-  </nav>
-
-  <!-- Mobile trigger & backdrop (side nav) -->
-  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="sn-backdrop" id="sn-backdrop"></div>
-
-  <!-- ══ Top Navigation (shown when nav-layout = "top") ══════════ -->
-  <nav class="top-nav" id="top-nav" aria-label="Site navigation">
-    <button class="nav-logo" onclick="showPage('home')" aria-label="Go to home">AS<span>.</span></button>
-    <div class="top-nav-links" id="top-nav-links">
-      <button class="top-nav-btn" data-page="home">Home</button>
-      <button class="top-nav-btn" data-page="education">Education</button>
-      <button class="top-nav-btn" data-page="experience">Experience</button>
-      <button class="top-nav-btn" data-page="projects">Projects</button>
-      <button class="top-nav-btn" data-page="gallery">Gallery</button>
-      <button class="top-nav-btn" data-page="hobbies">Hobbies</button>
-      <!-- <button class="top-nav-btn" data-page="writing">Writing</button> -->
-      <button class="top-nav-btn" data-page="contact">Contact</button>
-    </div>
-    <div class="top-nav-utils">
-      <button class="top-nav-util-btn" id="theme-toggle-top" title="Switch theme" aria-label="Switch theme">🌙</button>
-      <button class="top-nav-util-btn" id="cmd-trigger-top" title="Search (⌘K)" aria-label="Command palette">⌘K</button>
-      <button class="top-nav-util-btn" id="nav-layout-to-side" title="Switch to side nav" aria-label="Switch to side navigation">⊞</button>
-      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-  <!-- Mobile overlay for top nav -->
-  <div class="nav-mobile" id="nav-mobile">
-    <button class="nav-mobile-close" id="nav-close" aria-label="Close menu">✕</button>
-    <button class="top-nav-btn" data-page="home">Home</button>
-    <button class="top-nav-btn" data-page="education">Education</button>
-    <button class="top-nav-btn" data-page="experience">Experience</button>
-    <button class="top-nav-btn" data-page="projects">Projects</button>
-    <button class="top-nav-btn" data-page="gallery">Gallery</button>
-    <button class="top-nav-btn" data-page="hobbies">Hobbies</button>
-    <button class="top-nav-btn" data-page="writing">Writing</button>
-    <button class="top-nav-btn" data-page="contact">Contact</button>
-  </div>
-
-  <!-- HOME -->
-  <section id="home" class="page">
-    <div class="home-inner section">
-
-      <div class="home-text">
-        <p class="eyebrow">Welcome</p>
-        <h1 class="home-name">Abhilasha</h1>
-        <p class="home-title">
-          <span id="typed-role"></span><span class="cursor-blink">|</span>
+    <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
+  </aside>
+  <main class="content">
+    <section class="hero">
+      <h1>Hi, I'm Abhilasha</h1>
+      <div class="about">
+        <p>
+          I am an undergraduate student in Computer Science &amp; Engineering at IIT Bombay Batch of 2027. working on program analysis, systems for machine 
+          learning and formal methods. I am interested in building tools that help people write correct and efficient software.
         </p>
-        <p class="home-bio">
-          CSE undergraduate at IIT Bombay, working on formal methods research —
-          GR(1) strategy synthesis and obliging games — alongside interests in
-          programming languages, compilers, systems programming, and ML/AI.
-          Based in <strong>Mumbai, India</strong>.
+        <p>
+
         </p>
-
-        <!-- SUGGESTION: stats row — see suggestions.md (#1) -->
-        <!--
-        <div class="home-stats">
-          <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Projects</span></div>
-          <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years Exp.</span></div>
-          <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Hackathons</span></div>
-        </div>
-        -->
-
-        <div class="tech-stack">
-          <span class="tech-chip">C++</span>
-          <span class="tech-chip">Python</span>
-          <span class="tech-chip">Java</span>
-          <span class="tech-chip">Rust</span>
-          <span class="tech-chip">Haskell</span>
-          <span class="tech-chip">CUDA</span>
-        </div>
-
-        <div class="home-cta">
-          <button class="btn btn-solid" onclick="showPage('projects')">View Projects</button>
-          <button class="btn" onclick="showPage('contact')">Get In Touch</button>
-          <!-- SUGGESTION: resume download — see suggestions.md (#2) -->
-          <!-- <a class="btn btn-ghost" href="resume.pdf" download>Download CV ↓</a> -->
-        </div>
+        <p>
+          Lately I've been moving down the stack, writing CUDA kernels and studying how compilers and runtimes
+          serve machine learning. After my master's, I want to build systems infrastructure for AI: inference
+          engines, compilers and runtimes.
+        </p>
+        <!-- One personal line goes here: what you do when you're not doing this. -->
       </div>
+    </section>
 
-      <!-- HOME VISUAL — commented out; uncomment when you have a use for this space
-      <div class="home-visual">
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div>
-          <div class="avatar-circle">
-            AS
-          </div>
-        </div>
-        SUGGESTION: availability badge — see suggestions.md (#3)
-        <div class="avail-badge">
-          <span class="avail-dot"></span> Open to Opportunities
-        </div>
-      </div>
-      -->
+    <h2>Highlights</h2>
+    <dl class="rows">
+      <div class="row"><dt>2026</dt><dd><a href="research.html">Grace</a>, a gracefully robust GR(1) synthesis tool<span>Under submission to POPL 2027 · nearly 47% faster synthesis phase</span></dd></div>
+      <div class="row"><dt>2025</dt><dd>Excellence in Teaching Award<span>For TA work in Logic for Computer Science</span></dd></div>
+      <div class="row"><dt>2023</dt><dd>Started the B.Tech (Honours) in CSE at IIT Bombay<span>Minor in Machine Intelligence &amp; Data Science</span></dd></div>
+    </dl>
 
-    </div>
-
-    <!-- <div class="scroll-hint">
-      <span>Explore</span>
-      <div class="scroll-line"></div>
-    </div> -->
-  </section>
-
-  <!-- ══════════════ EDUCATION ══════════════════════════════════ -->
-  <section id="education" class="page">
-    <div class="section">
-      <p class="eyebrow">Background</p>
-      <h2>Education</h2>
-      <div class="divider"></div>
-
-      <div class="timeline">
-
-        <div class="timeline-item" data-reveal>
-          <p class="timeline-year">2023 – Present</p>
-          <h3 class="timeline-degree">B.Tech. (Honours) in Computer Science &amp; Engineering</h3>
-          <p class="timeline-school">IIT Bombay — Mumbai, India</p>
-          <p class="timeline-desc">
-            Minor in Machine Intelligence &amp; Data Science. Relevant coursework: Advanced Computer
-            Architecture, Optimisations in ML, Parallelising Compilers, Code Optimisation for OO Languages,
-            Program Analysis, Operating Systems, Performance Analysis for Computer Systems &amp; Networks.
-          </p>
-          <div style="margin-top:12px;">
-            <span class="tag">Formal Methods</span>
-            <span class="tag">Compilers</span>
-            <span class="tag">Systems</span>
-            <span class="tag">Machine Intelligence &amp; Data Science (Minor)</span>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-reveal>
-          <p class="timeline-year">2025</p>
-          <h3 class="timeline-degree">Excellence in Teaching Award</h3>
-          <p class="timeline-school">Logic for Computer Science, IIT Bombay</p>
-          <p class="timeline-desc"></p>
-        </div>
-
-        <div class="timeline-item" data-reveal>
-          <p class="timeline-year">2022</p>
-          <h3 class="timeline-degree">KVPY Scholarship</h3>
-          <p class="timeline-school">Kishore Vaigyanik Protsahan Yojana — SA Stream</p>
-          <p class="timeline-desc"></p>
-        </div>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
-  <!-- ══════════════ EXPERIENCE ════════════════════════════════ -->
-  <section id="experience" class="page">
-    <div class="section">
-      <p class="eyebrow">Career</p>
-      <h2>Experience</h2>
-      <div class="divider"></div>
-
-      <div class="timeline">
-
-        <div class="timeline-item" data-reveal>
-          <p class="timeline-year">2025 – Present</p>
-          <h3 class="exp-role">Teaching Assistant</h3>
-          <p class="exp-company">Department of Computer Science &amp; Engineering, IIT Bombay</p>
-          <p class="exp-desc">
-            <strong>Logic for Computer Science</strong> — designed and conducted tutorials, graded examinations,
-            and mentored students; received the Excellence in Teaching Award.<br />
-            <strong>Automata Theory</strong> — designed tutorial problems and quizzes and conducted tutorial sessions.<br />
-            <strong>Implementation of Programming Languages</strong> — teaching assistant for the upcoming offering.
-          </p>
-          <div style="margin-top:12px;">
-            <span class="tag">Teaching</span>
-            <span class="tag">Logic</span>
-            <span class="tag">Automata Theory</span>
-            <span class="tag">Programming Languages</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
-  <!-- ══════════════ PROJECTS ══════════════════════════════════ -->
-  <section id="projects" class="page">
-    <div class="section">
-      <p class="eyebrow">Work</p>
-      <h2>Projects</h2>
-      <div class="divider"></div>
-
-      <div class="projects-grid">
-
-        <div class="card project-card" data-reveal>
-          <div class="project-header">
-            <span class="project-icon">🧩</span>
-          </div>
-          <h3 class="project-name">GR(1) Strategy Synthesis — Grace</h3>
-          <p class="project-desc">
-            Formulated reactive synthesis for GR(1) specifications as online strategy learning, converging
-            to an environment-friendly maximal-effort system strategy using Obliging Games. Implemented
-            Grace, achieving nearly 47% synthesis-phase speedup over existing algorithms. Submitted to
-            POPL 2027. Advisors: Prof. S. Krishna (IIT Bombay), Prof. K. Mallik (IMDEA Software Institute).
-          </p>
-          <div class="project-tags">
-            <span class="tag">C++</span>
-            <span class="tag">Formal Methods</span>
-            <span class="tag">GR(1) Synthesis</span>
-          </div>
-        </div>
-
-        <div class="card project-card" data-reveal>
-          <div class="project-header">
-            <span class="project-icon">🧠</span>
-          </div>
-          <h3 class="project-name">Incremental Pointer Analysis</h3>
-          <p class="project-desc">
-            Reading project with Prof. Manas Thakur. Implemented incremental pointer analysis based on
-            Vivien &amp; Rinard (PLDI'01) over Soot, improving upon whole-program pointer analysis for
-            escape analysis; extending to interprocedural null analysis.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Java</span>
-            <span class="tag">Soot</span>
-            <span class="tag">Program Analysis</span>
-          </div>
-        </div>
-
-        <div class="card project-card" data-reveal>
-          <div class="project-header">
-            <span class="project-icon">⚙️</span>
-          </div>
-          <h3 class="project-name">Compiler for Machine Learning</h3>
-          <p class="project-desc">
-            Independent study. Studied and incrementally implemented optimisations — memory coalescing,
-            KV caching, Flash Attention — analysing performance trade-offs across kernel configurations.
-            Studying the TVM compiler stack with a focus on optimisation passes, operator fusion, and
-            CUDA codegen.
-          </p>
-          <div class="project-tags">
-            <span class="tag">CUDA</span>
-            <span class="tag">Compilers</span>
-            <span class="tag">TVM</span>
-          </div>
-        </div>
-
-        <div class="card project-card" data-reveal>
-          <div class="project-header">
-            <span class="project-icon">📊</span>
-          </div>
-          <h3 class="project-name">GraphWise</h3>
-          <p class="project-desc">
-            Course project — Artificial Intelligence &amp; Machine Learning. Implemented and evaluated GCN,
-            GAT, and GRN models for classification on the Cora network, achieving 82.20% and 83.75% test
-            accuracy with GAT and GCN respectively, surpassing reported results.
-          </p>
-          <div class="project-tags">
-            <span class="tag">GNNs</span>
-            <span class="tag">PyTorch</span>
-          </div>
-        </div>
-
-        <div class="card project-card" data-reveal>
-          <div class="project-header">
-            <span class="project-icon">📝</span>
-          </div>
-          <h3 class="project-name">Advanced Machine Learning</h3>
-          <p class="project-desc">
-            Course project — Probabilistic Foundations of AI. Loaded pretrained nanoGPT weights via Hugging
-            Face and implemented greedy, temperature, and top-k decoding, analysing reward–perplexity–entropy
-            trade-offs. Applied Sequential Importance Sampling, Sequential Monte Carlo, and Twisted SMC for
-            reward-guided text generation.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Hugging Face</span>
-            <span class="tag">Sequential Monte Carlo</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
-  <!-- ══════════════ GALLERY ═══════════════════════════════════ -->
-  <section id="gallery" class="page">
-    <div class="section">
-      <p class="eyebrow">Captured Moments</p>
-      <h2>Gallery</h2>
-      <div class="divider"></div>
-
-      <div class="gallery-tabs" role="tablist">
-        <button class="gtab active" data-cat="all" role="tab" aria-selected="true">All</button>
-        <button class="gtab" data-cat="travel" role="tab" aria-selected="false">Travel</button>
-        <button class="gtab" data-cat="campus" role="tab" aria-selected="false">Campus</button>
-        <button class="gtab" data-cat="memories" role="tab" aria-selected="false">Memories</button>
-        <button class="gtab" data-cat="art" role="tab" aria-selected="false">Art &amp; More</button>
-      </div>
-
-      <div class="carousel" role="region" aria-label="Image carousel">
-        <button class="car-btn car-prev" aria-label="Previous image">&#8592;</button>
-        <div class="car-stage">
-          <img class="car-img" id="car-img" src="" alt="Gallery image" />
-          <p class="car-caption" id="car-caption"></p>
-        </div>
-        <button class="car-btn car-next" aria-label="Next image">&#8594;</button>
-      </div>
-
-      <div class="car-footer">
-        <div class="car-dots" id="car-dots"></div>
-        <span class="car-counter" id="car-counter">1 / 1</span>
-      </div>
-
-      <div class="car-thumbs" id="car-thumbs"></div>
-    </div>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer" aria-hidden="true">
-      <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
-      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&#8592;</button>
-      <div class="lb-content">
-        <img id="lb-img" src="" alt="" />
-        <p class="lb-caption" id="lb-caption"></p>
-      </div>
-      <button class="lb-nav lb-next" id="lb-next" aria-label="Next">&#8594;</button>
-    </div>
-
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
-  <!-- ══════════════ HOBBIES ════════════════════════════════════ -->
-  <section id="hobbies" class="page">
-    <div class="section">
-      <p class="eyebrow">Beyond Code</p>
-      <h2>Hobbies &amp; Interests</h2>
-      <div class="divider"></div>
-
-      <!-- SUGGESTION: skills section above hobbies — see suggestions.md (#4) -->
-      <!--
-      <div class="skills-grid">
-        <div class="skill-item">
-          <div class="skill-header"><span>Python</span><span>90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--pct:90%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>React</span><span>80%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--pct:80%"></div></div>
-        </div>
-      </div>
-      -->
-
-      <div class="hobbies-grid">
-
-        <div class="card hobby-card" data-reveal>
-          <span class="hobby-icon"></span>
-          <p class="hobby-name"></p>
-          <p class="hobby-desc"></p>
-        </div>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
-  <!-- ══════════════ WRITING ═════════════════════════════════════ -->
-  <!-- <section id="writing" class="page">
-    <div class="section">
-      <p class="eyebrow">Words</p>
-      <h2>Writing</h2>
-      <div class="divider"></div>
-      <p class="writing-intro">
-        Essays, reflections, and the occasional technical deep-dive.
-        Replace these placeholders with your own pieces — link each card to wherever you publish
-        (Notion, Substack, a personal blog, a PDF, anywhere).
-      </p>
-
-      <div class="writing-grid">
-
-        <article class="card writing-card" data-reveal>
-          <div class="writing-meta">
-            <span class="writing-date">May 2025</span>
-            <span class="tag">Essay</span>
-          </div>
-          <h3 class="writing-title">On building things that last</h3>
-          <p class="writing-excerpt">
-            A reflection on what it means to write software that survives contact with real users —
-            and why "done" is always a moving target.
-          </p>
-          <a class="writing-read" href="#">Read →</a>
-        </article>
-
-        <article class="card writing-card" data-reveal>
-          <div class="writing-meta">
-            <span class="writing-date">Feb 2025</span>
-            <span class="tag">Technical</span>
-          </div>
-          <h3 class="writing-title">What I learned debugging a race condition at 2 am</h3>
-          <p class="writing-excerpt">
-            The kind of bug that only appears in production, on Fridays, when you're confident
-            you've already fixed it. A story about concurrency, humility, and coffee.
-          </p>
-          <a class="writing-read" href="#">Read →</a>
-        </article>
-
-        <article class="card writing-card" data-reveal>
-          <div class="writing-meta">
-            <span class="writing-date">Nov 2024</span>
-            <span class="tag">Reflection</span>
-          </div>
-          <h3 class="writing-title">Three years at IIT Bombay</h3>
-          <p class="writing-excerpt">
-            Looking back at what the campus gave me — not just the lectures and hackathons,
-            but the people, the late nights, and the shape of how I think now.
-          </p>
-          <a class="writing-read" href="#">Read →</a>
-        </article>
-
-        <article class="card writing-card" data-reveal>
-          <div class="writing-meta">
-            <span class="writing-date">Aug 2024</span>
-            <span class="tag">Personal</span>
-          </div>
-          <h3 class="writing-title">Why I run</h3>
-          <p class="writing-excerpt">
-            Not about fitness. About the peculiar clarity that comes from putting one foot
-            in front of the other until your brain finally shuts up.
-          </p>
-          <a class="writing-read" href="#">Read →</a>
-        </article>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section> -->
-
-  <!-- ══════════════ CONTACT ════════════════════════════════════ -->
-  <section id="contact" class="page">
-    <div class="section">
-      <p class="eyebrow">Let's Talk</p>
-      <h2>Get In Touch</h2>
-      <div class="divider"></div>
-
-      <div class="contact-wrap">
-
-        <div data-reveal>
-          <p class="contact-intro">
-            Whether you have a project in mind, a question, or just want to yap about something —
-            my inbox is always open. I'll try my best to get back to you soon.
-          </p>
-          <div class="contact-links">
-            <!-- OLD: plain email link — uncomment to revert
-            <a class="contact-link" href="mailto:23b1011@iitb.ac.in">
-              <span class="contact-link-icon">✉️</span>
-              23b1011@iitb.ac.in
-            </a>
-            -->
-            <div class="contact-link-row">
-              <a class="contact-link" href="mailto:23b1011@iitb.ac.in">
-                <span class="contact-link-icon">✉️</span>
-                23b1011@iitb.ac.in
-              </a>
-              <button class="email-copy-btn" data-copy="23b1011@iitb.ac.in" aria-label="Copy email address" title="Copy to clipboard">⎘</button>
-            </div>
-            <a class="contact-link" href="https://linkedin.com/in/abhissuman" target="_blank" rel="noopener">
-              <span class="contact-link-icon">💼</span>
-              linkedin.com/in/abhissuman/
-            </a>
-            <a class="contact-link" href="https://github.com/Io1207" target="_blank" rel="noopener">
-              <span class="contact-link-icon">🐙</span>
-              github.com/Io1207
-            </a>
-          </div>
-        </div>
-
-        <div data-reveal>
-          <form id="contact-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="f-name">Name</label>
-              <input class="form-input" id="f-name" type="text" name="name" placeholder="Albus Dumbledore" autocomplete="name" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="f-email">Email</label>
-              <input class="form-input" id="f-email" type="email" placeholder="apwbd@mewiz.com" autocomplete="email" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="f-message">Message</label>
-              <textarea class="form-textarea" id="f-message" placeholder="Tell me more!"></textarea>
-            </div>
-            <button type="submit" class="btn btn-solid">Send Message →</button>
-            <p class="form-status" id="form-status" role="status"></p>
-          </form>
-        </div>
-
-      </div>
-    </div>
-    <footer>Built with ❤️ by <span>Abhilasha Sharma Suman</span></footer>
-  </section>
-
+    <figure class="home-quote" id="home-quote">
+      <blockquote>What I cannot create, I do not understand.</blockquote>
+      <figcaption><span class="who">Richard Feynman</span><a href="#" id="another">another</a></figcaption>
+    </figure>
+    <footer>
+      <span>Abhilasha Sharma Suman · IIT Bombay</span>
+      <span>Updated October 2026</span>
+    </footer>
+  </main>
 </div>
-
-<!-- Toast notification -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- Command Palette (⌘K / Ctrl+K) -->
-<div class="cmdpalette" id="cmdpalette" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Command palette">
-  <div class="cmd-inner">
-    <input class="cmd-input" id="cmd-input" type="text" placeholder="Search pages and links…" autocomplete="off" spellcheck="false" />
-    <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
-    <div class="cmd-footer">
-      <span><kbd>↵</kbd> select</span>
-      <span><kbd>↑↓</kbd> navigate</span>
-      <span><kbd>Esc</kbd> close</span>
-    </div>
-  </div>
-</div>
-
-<!-- SUGGESTION: custom cursor element — see suggestions.md (#5) -->
-<!-- <div class="custom-cursor" id="custom-cursor"></div> -->
-
-<iframe id="hidden_iframe" name="hidden_iframe" style="display:none"></iframe>
 <script src="main.js"></script>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Abhilasha Sharma Suman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="avatar" href="index.html" aria-label="Home">
+      <img src="photo.png" alt="Abhilasha Sharma Suman" width="160" height="160" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+      <span class="initials" aria-hidden="true">AS</span>
+    </a>
+    <div class="id">
+      <a class="name" href="index.html">Abhilasha Sharma Suman</a>
+      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
+    </div>
+    <nav aria-label="Pages">
+      <ul class="side-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <!-- <li><a href="writing.html">Writing</a></li> -->
+        <li><a href="quotes.html">Quotes</a></li>
+      </ul>
+    </nav>
+    <ul class="side-links">
+      <li><a href="mailto:you@example.com">email</a></li>
+      <li><a href="https://github.com/io1207">github</a></li>
+      <li><a href="cv.pdf">cv</a></li>
+    </ul>
+    <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
+  </aside>
+  <main class="content">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lede">Course and side projects, mostly close to the hardware.</p>
+
+    <div class="entries">
+      <article class="entry">
+        <h3>CUDA Kernels for nanoGPT</h3>
+        <p class="meta">Systems for ML · course project</p>
+        <p>Hand-written CUDA kernels for a GPT training and inference path, including Flash Attention and KV caching, profiled with Nsight Compute.</p>
+        <ul class="tags"><li>CUDA</li><li>C++</li><li>Nsight</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>DiskANN / Vamana Index with Learned Pruning</h3>
+        <p class="meta">Advanced Database Management Systems · course project</p>
+        <p>A solo implementation of a proximity-graph approximate nearest-neighbour index, with a GNN module that scores edges for pruning.</p>
+        <ul class="tags"><li>C++</li><li>ANN search</li><li>GNNs</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>Optimising a 2D Jacobi Stencil</h3>
+        <p class="meta">Compiler optimisations · course project</p>
+        <p>A benchmarked C study of loop interchange, cache tiling, vectorisation and OpenMP parallelism on a 2D stencil.</p>
+        <ul class="tags"><li>C</li><li>OpenMP</li><li>SIMD</li></ul>
+      </article>
+    </div>
+
+    <h2>Skills</h2>
+    <dl class="rows">
+      <div class="row"><dt>Languages</dt><dd>C++, C, Python, CUDA, Rust, Haskell, Java</dd></div>
+      <div class="row"><dt>Tools</dt><dd>CMake, BDD libraries, Nsight Compute, OpenMP, LaTeX</dd></div>
+      <div class="row"><dt>Areas</dt><dd>Reactive synthesis, program analysis, compilers, GPU programming, ML systems</dd></div>
+    </dl>
+    <footer>
+      <span>Abhilasha Sharma Suman · IIT Bombay</span>
+      <span>Updated October 2026</span>
+    </footer>
+  </main>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research · Abhilasha Sharma Suman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="avatar" href="index.html" aria-label="Home">
+      <img src="photo.png" alt="Abhilasha Sharma Suman" width="160" height="160" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+      <span class="initials" aria-hidden="true">AS</span>
+    </a>
+    <div class="id">
+      <a class="name" href="index.html">Abhilasha Sharma Suman</a>
+      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
+    </div>
+    <nav aria-label="Pages">
+      <ul class="side-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <!-- <li><a href="writing.html">Writing</a></li> -->
+        <li><a href="quotes.html">Quotes</a></li>
+      </ul>
+    </nav>
+    <ul class="side-links">
+      <li><a href="mailto:you@example.com">email</a></li>
+      <li><a href="https://github.com/io1207">github</a></li>
+      <li><a href="cv.pdf">cv</a></li>
+    </ul>
+    <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
+  </aside>
+  <main class="content">
+    <h1 class="page-title">Research</h1>
+    <p class="page-lede">Formal methods and program analysis, with some work on learning systems.</p>
+
+    <div class="entries">
+      <article class="entry">
+        <span class="status">Under submission · POPL 2027</span>
+        <h3>Grace: Adaptive Gracefully Robust Synthesis for GR(1)</h3>
+        <p class="meta">with Prof. S. Krishna (IIT Bombay) and Prof. K. Mallik (IMDEA Software Institute)</p>
+        <p>
+          Strategy synthesis that stays useful when the environment violates its assumptions. Grace composes the
+          Bloem et al. robustness construction with Chatterjee–Horn–Löding obliging games to produce best-effort,
+          gracefully robust controllers. The C++ tool reaches a nearly 47% speedup in the synthesis phase over
+          existing algorithms.
+        </p>
+        <p class="spec"><b>φ</b> = ( ⋀<sub>i</sub> GF a<sub>i</sub> ) → ( ⋀<sub>j</sub> GF g<sub>j</sub> )</p>
+        <ul class="tags"><li>C++</li><li>BDDs</li><li>parity / Streett games</li><li>obliging games</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>Incremental Pointer Analysis</h3>
+        <p class="meta">with Prof. Manas Thakur</p>
+        <p>
+          Static analysis for compilers that refines points-to and escape information incrementally, building on
+          staged static/JIT analysis frameworks such as PYE.
+        </p>
+        <ul class="tags"><li>static analysis</li><li>dataflow</li><li>compilers</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>Knowledge Compilation</h3>
+        <p class="meta">with Prof. S. Akshay</p>
+        <p>Ongoing work in knowledge compilation.</p>
+      </article>
+
+      <article class="entry">
+        <h3>Bayesian Coresets under Client Drift</h3>
+        <p class="meta">Two-person research project · federated learning</p>
+        <p>
+          Studies whether Bayesian coresets remain effective as client data distributions drift, comparing static,
+          periodically refreshed and dynamically updated coresets, with attention to membership-inference risk.
+        </p>
+        <ul class="tags"><li>federated learning</li><li>Bayesian inference</li><li>privacy</li></ul>
+      </article>
+    </div>
+    <footer>
+      <span>Abhilasha Sharma Suman · IIT Bombay</span>
+      <span>Updated October 2026</span>
+    </footer>
+  </main>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
