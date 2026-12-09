@@ -1,15 +1,16 @@
 // Shared script: scroll progress bar + quotes.
 // Add or edit quotes here; the Quotes page and the home-page quote both read this list.
 var QUOTES = [
-  { q: "We can easily forgive a child who is afraid of the dark; the real tragedy of life is when men are afraid of the light", who: "Plato" },
-  { q: "This too shall pass", who: "" },
-  { q: "The point is not to pay back kindness but to pass it on", who: "Julia Alvarez" },
-  { q: "When life shuts a door ... open it again. It's a door. That's how they work", who: "God knows but I like them" },
-  { q: "You can cut all the flowers but you cannot stop keep spring from coming", who: "Pablo Neruda" },
-  { q: "Cool, cool, cool, cool, cool. No doubt, no doubt, no doubt", who: "Jake Peralta, Brooklyn 99" },
-  { q: "It is possible to commit no mistakes and still lose. That is not a weakness; that is life.", who: "Jean Luc Picard, Star Trek" },
-  { q: "I don't even have a pla", who: "Phoebe Buffay, Friends" },
-  { q: "The first principle is that you must not fool yourself -- and you are the easiest person to fool.", who: "Riachard Feynman" }
+  { q: "\"We can easily forgive a child who is afraid of the dark; the real tragedy of life is when men are afraid of the light.\"", who: "Plato" },
+  { q: "\"The burned hand teaches best. After that advice about fire goes to the heart.\"", who: "Gandalf the Grey" },
+  { q: "\"Happiness can be found, even in the darkest of times, if one only remembers to turn on the light.\"", who: "Albus Dumbledore" },
+  { q: "\"The point is not to pay back kindness but to pass it on.\"", who: "Julia Alvarez" },
+  { q: "\"When life shuts a door ... open it again. It's a door. That's how they work.\"", who: "God knows but I like them" },
+  { q: "\"You can cut all the flowers but you cannot stop keep spring from coming.\"", who: "Pablo Neruda" },
+  { q: "\"Cool, cool, cool, cool, cool. No doubt, no doubt, no doubt\"", who: "Jake Peralta, Brooklyn 99" },
+  { q: "\"It is possible to commit no mistakes and still lose. That is not a weakness; that is life.\"", who: "Jean Luc Picard, Star Trek" },
+  { q: "\"I don't even have a pla\"", who: "Phoebe Buffay, Friends" },
+  { q: "\"The first principle is that you must not fool yourself - and you are the easiest person to fool.\"", who: "Richard Feynman" }
 ];
 
 (function () {

@@ -19,14 +19,14 @@
     </a>
     <div class="id">
       <a class="name" href="index.html">Abhilasha Sharma Suman</a>
-      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
+      <!-- <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p> -->
     </div>
     <nav aria-label="Pages">
       <ul class="side-nav">
         <li><a href="index.html">Home</a></li>
-        <li><a href="research.html">Research</a></li>
+        <!-- <li><a href="research.html">Research</a></li> -->
         <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <li><a href="teaching.html">Teaching</a></li>
+        <!-- <li><a href="teaching.html">Teaching</a></li> -->
         <!-- <li><a href="writing.html">Writing</a></li> -->
         <li><a href="quotes.html">Quotes</a></li>
       </ul>
@@ -34,26 +34,45 @@
     <ul class="side-links">
       <li><a href="mailto:you@example.com">email</a></li>
       <li><a href="https://github.com/io1207">github</a></li>
+      <li><a href="https://www.linkedin.com/in/abhissuman/">linkedin</a></li>
       <li><a href="cv.pdf">cv</a></li>
     </ul>
     <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
   </aside>
   <main class="content">
     <h1 class="page-title">Projects</h1>
-    <p class="page-lede">Course and side projects, mostly close to the hardware.</p>
+    <!-- <p class="page-lede">Course assignments and Side Projects</p> -->
 
     <div class="entries">
       <article class="entry">
-        <h3>CUDA Kernels for nanoGPT</h3>
-        <p class="meta">Systems for ML · course project</p>
+        <h3>Adaptive Strategies for GR(1) Games</h3>
+        <a class="repo" href="https://github.com/io1207/REPO-NAME">github ↗</a>
+        <span class="status">POPL 2027 · PACMPL</span>
+        <p class="meta">with Prof. S. Krishna (IIT Bombay) and Prof. K. Mallik (IMDEA Software Institute)</p>
+        <p>Strategy synthesis that stays useful when the environment doesn't fulfil its assumptions</p>
+        <ul class="tags"><li>C++</li><li>BDDs</li><li>reactive synthesis</li><li>obliging games</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>Prefetchers for ML Workloads</h3>
+        <p class="meta">Advanced Computer Architecture | Course Project</p>
         <p>Hand-written CUDA kernels for a GPT training and inference path, including Flash Attention and KV caching, profiled with Nsight Compute.</p>
         <ul class="tags"><li>CUDA</li><li>C++</li><li>Nsight</li></ul>
       </article>
 
       <article class="entry">
+        <h3>Systems &amp; Compilers for ML</h3>
+        <p class="meta">TVM | Side Project</p>
+        <p>A 2D convolution kernel written and scheduled in TVM TensorIR, with an ablation of schedule
+          primitives, comparisons against hardware peak and cuDNN, and fused conv + bias + ReLU against
+          the unfused version.</p>
+        <ul class="tags"><li>TVM</li><li>TensorIR</li><li>CUDA</li><li>Python</li></ul>
+      </article>
+
+      <article class="entry">
         <h3>DiskANN / Vamana Index with Learned Pruning</h3>
-        <p class="meta">Advanced Database Management Systems · course project</p>
-        <p>A solo implementation of a proximity-graph approximate nearest-neighbour index, with a GNN module that scores edges for pruning.</p>
+        <p class="meta">Advanced Database Management Systems | Course Project</p>
+        <p></p>
         <ul class="tags"><li>C++</li><li>ANN search</li><li>GNNs</li></ul>
       </article>
 
@@ -65,12 +84,12 @@
       </article>
     </div>
 
-    <h2>Skills</h2>
+    <!-- <h2>Skills</h2>
     <dl class="rows">
       <div class="row"><dt>Languages</dt><dd>C++, C, Python, CUDA, Rust, Haskell, Java</dd></div>
       <div class="row"><dt>Tools</dt><dd>CMake, BDD libraries, Nsight Compute, OpenMP, LaTeX</dd></div>
       <div class="row"><dt>Areas</dt><dd>Reactive synthesis, program analysis, compilers, GPU programming, ML systems</dd></div>
-    </dl>
+    </dl> -->
     <footer>
       <span>Abhilasha Sharma Suman · IIT Bombay</span>
       <span>Updated October 2026</span>
