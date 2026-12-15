@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Title of the piece · Abhilasha Sharma Suman</title>
+<meta name="description" content="One line on what it is about.">
+<meta property="og:title" content="Title of the piece · Abhilasha Sharma Suman">
+<meta property="og:description" content="One line on what it is about.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../photo.png" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../style.css">
-<!-- Maths: KaTeX. Remove these three lines if a piece has no maths. -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 <div class="layout">
   <aside class="sidebar">
@@ -23,59 +26,43 @@
     </a>
     <div class="id">
       <a class="name" href="../index.html">Abhilasha Sharma Suman</a>
-      <!-- <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p> -->
+      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
     </div>
     <nav aria-label="Pages">
       <ul class="side-nav">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../research.html">Research</a></li>
+        <li><a href="../education.html">Education</a></li>
         <li><a href="../projects.html">Projects</a></li>
-        <li><a href="../teaching.html">Teaching</a></li>
-        <!-- <li><a href="../writing.html" aria-current="page">Writing</a></li> -->
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
         <li><a href="../quotes.html">Quotes</a></li>
       </ul>
     </nav>
     <ul class="side-links">
-      <li><a href="mailto:you@example.com">email</a></li>
+      <li><a href="mailto:abhi.ssuman1508@gmail.com">email</a></li>
       <li><a href="https://github.com/io1207">github</a></li>
       <li><a href="https://www.linkedin.com/in/abhissuman/">linkedin</a></li>
       <li><a href="../cv.pdf">cv</a></li>
     </ul>
-    <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ dark</button>
   </aside>
-  <main class="content">
+  <main class="content" id="main">
     <article class="post">
-      <a class="back" href="../writing.html">← All writing</a>
+      <a class="back" href="../writing.html">← all writing</a>
       <header class="post-head">
         <h1>Title of the piece</h1>
-        <p class="post-meta"><time datetime="2026-10-19">19 October 2026</time> · notes</p>
+        <p class="post-meta"><time datetime="2026-12-15">15 Dec 2026</time> · 5 min read</p>
       </header>
-
       <div class="prose">
-        <p>
-          Start writing here. Paragraphs, <a href="#">links</a>, <code>inline code</code> and
-          inline maths like \(\varphi = \bigwedge_i \mathsf{GF}\, a_i \rightarrow \bigwedge_j \mathsf{GF}\, g_j\) all work.
-        </p>
-
-        <h2>A section heading</h2>
-        <p>Display maths uses double dollars:</p>
-        <p>$$ W = \nu Z.\, \mu Y.\, \big( \mathsf{Cpre}(Z) \lor \mathsf{Cpre}(Y) \big) $$</p>
-
-        <h3>A smaller heading</h3>
-        <pre><code>// code blocks scroll sideways instead of breaking the page
-for (int i = 0; i &lt; n; ++i) solve(game[i]);</code></pre>
-
-        <blockquote>A quotation or an aside.</blockquote>
-
-        <figure>
-          <!-- <img src="images/figure.png" alt="Describe the figure"> -->
-          <figcaption>Figure 1. Put images in writing/images/ and reference them like this.</figcaption>
-        </figure>
+        <p>Start writing here.</p>
+        <h2>A section</h2>
+        <p>Inline <code>code</code>, and a block:</p>
+        <pre><code>int main() { return 0; }</code></pre>
+        <blockquote>A quote that matters to the piece.</blockquote>
       </div>
     </article>
     <footer>
       <span>Abhilasha Sharma Suman · IIT Bombay</span>
-      <span>Updated October 2026</span>
+      <span>Updated December 2026</span>
     </footer>
   </main>
 </div>

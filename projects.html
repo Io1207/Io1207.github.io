@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · Abhilasha Sharma Suman</title>
+<meta name="description" content="Research and projects by Abhilasha Sharma Suman: GR(1) synthesis, pointer analysis, ML systems.">
+<meta property="og:title" content="Projects · Abhilasha Sharma Suman">
+<meta property="og:description" content="Research and projects by Abhilasha Sharma Suman: GR(1) synthesis, pointer analysis, ML systems.">
+<meta property="og:type" content="website">
+<link rel="icon" href="photo.png" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 <div class="layout">
   <aside class="sidebar">
@@ -19,80 +26,108 @@
     </a>
     <div class="id">
       <a class="name" href="index.html">Abhilasha Sharma Suman</a>
-      <!-- <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p> -->
+      <p class="affil">Computer Science &amp; Engineering<br>IIT Bombay</p>
     </div>
     <nav aria-label="Pages">
       <ul class="side-nav">
         <li><a href="index.html">Home</a></li>
-        <!-- <li><a href="research.html">Research</a></li> -->
+        <li><a href="education.html">Education</a></li>
         <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <!-- <li><a href="teaching.html">Teaching</a></li> -->
+        <li><a href="talks.html">Talks</a></li>
         <!-- <li><a href="writing.html">Writing</a></li> -->
         <li><a href="quotes.html">Quotes</a></li>
       </ul>
     </nav>
     <ul class="side-links">
-      <li><a href="mailto:you@example.com">email</a></li>
+      <li><a href="mailto:abhi.ssuman1508@gmail.com">email</a></li>
       <li><a href="https://github.com/io1207">github</a></li>
       <li><a href="https://www.linkedin.com/in/abhissuman/">linkedin</a></li>
       <li><a href="cv.pdf">cv</a></li>
     </ul>
-    <!-- <p class="currently"><b>currently</b> preparing the Grace artifact for POPL 2027</p> -->
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ dark</button>
   </aside>
-  <main class="content">
+  <main class="content" id="main">
     <h1 class="page-title">Projects</h1>
-    <!-- <p class="page-lede">Course assignments and Side Projects</p> -->
+    <p class="page-lede">Research, course projects and things I built because I wanted to see how they work.</p>
 
     <div class="entries">
-      <article class="entry">
-        <h3>Adaptive Strategies for GR(1) Games</h3>
-        <a class="repo" href="https://github.com/io1207/REPO-NAME">github ↗</a>
+      <article class="entry" id="grace">
         <span class="status">POPL 2027 · PACMPL</span>
+        <h3>Adaptive Strategies for GR(1) Games</h3>
         <p class="meta">with Prof. S. Krishna (IIT Bombay) and Prof. K. Mallik (IMDEA Software Institute)</p>
-        <p>Strategy synthesis that stays useful when the environment doesn't fulfil its assumptions</p>
-        <ul class="tags"><li>C++</li><li>BDDs</li><li>reactive synthesis</li><li>obliging games</li></ul>
+        <p>
+          Synthesising the best effort environment friendly policy even when the environment player doesn't fulfill all of its assumptions
+        </p>
+        <ul class="tags"><li>C++</li><li>BDDs</li><li>Reactive Synthesis</li></ul>
+        <!-- <p class="entry-links"><a href="PAPER-LINK">paper ↗</a><a href="https://github.com/io1207/REPO-NAME">code ↗</a></p> -->
       </article>
+
+      <article class="entry">
+        <h3>Incremental Pointer Analysis</h3>
+        <p class="meta">with Prof. Manas Thakur (IIT Bombay)</p>
+        <p>
+          Static analysis for compilers that refines points-to and escape information incrementally, building on
+          staged static/JIT analysis frameworks such as PYE
+        </p>
+        <ul class="tags"><li>Static Analysis</li><li>Dataflow</li><li>Compilers</li></ul>
+      </article>
+
+      <!-- <article class="entry">
+        <h3>Bayesian Coresets under Client Drift</h3>
+        <p class="meta">Two-person research project · federated learning</p>
+        <p>
+          Do Bayesian coresets stay effective when client data distributions drift? We compare static, periodically
+          refreshed and dynamically updated coresets, with an eye on membership-inference risk.
+        </p>
+        <ul class="tags"><li>federated learning</li><li>Bayesian inference</li><li>privacy</li></ul>
+      </article> -->
 
       <article class="entry">
         <h3>Prefetchers for ML Workloads</h3>
-        <p class="meta">Advanced Computer Architecture | Course Project</p>
-        <p>Hand-written CUDA kernels for a GPT training and inference path, including Flash Attention and KV caching, profiled with Nsight Compute.</p>
-        <ul class="tags"><li>CUDA</li><li>C++</li><li>Nsight</li></ul>
+        <p class="meta">Advanced Computer Architecture · Course Project</p>
+        <p>
+          A ChampSim study of where existing prefetchers fail on ML-kernel traces, followed by a run-aware L1D
+          prefetcher built as an extension on top of SPP.
+        </p>
+        <ul class="tags"><li>C++</li><li>ChampSim</li><li>Prefetchers</li></ul>
       </article>
 
       <article class="entry">
-        <h3>Systems &amp; Compilers for ML</h3>
-        <p class="meta">TVM | Side Project</p>
-        <p>A 2D convolution kernel written and scheduled in TVM TensorIR, with an ablation of schedule
-          primitives, comparisons against hardware peak and cuDNN, and fused conv + bias + ReLU against
-          the unfused version.</p>
+        <h3>Filtered ANN Search on DiskANN / Vamana</h3>
+        <p class="meta">Advanced Database Management Systems · Course Project</p>
+        <p>
+          Filtered approximate nearest-neighbour search on a Vamana graph: two-phase filtered traversal with a
+          learned, filter-conditioned routing policy and adaptive early stopping, evaluated on SIFT.
+        </p>
+        <ul class="tags"><li>C++</li><li>ANN search</li><li>Learned Routing</li></ul>
+      </article>
+
+      <article class="entry">
+        <h3>Conv2D in TVM TensorIR</h3>
+        <p class="meta">Systems &amp; compilers for ML · side project</p>
+        <p>
+          A 2D convolution kernel written and scheduled in TVM TensorIR, with an ablation of schedule primitives,
+          comparisons against hardware peak and cuDNN, and fused conv + bias + ReLU against the unfused version.
+        </p>
         <ul class="tags"><li>TVM</li><li>TensorIR</li><li>CUDA</li><li>Python</li></ul>
       </article>
 
       <article class="entry">
-        <h3>DiskANN / Vamana Index with Learned Pruning</h3>
-        <p class="meta">Advanced Database Management Systems | Course Project</p>
-        <p></p>
-        <ul class="tags"><li>C++</li><li>ANN search</li><li>GNNs</li></ul>
-      </article>
-
-      <article class="entry">
         <h3>Optimising a 2D Jacobi Stencil</h3>
-        <p class="meta">Compiler optimisations · course project</p>
+        <p class="meta">Compiler optimisations · Course Project</p>
         <p>A benchmarked C study of loop interchange, cache tiling, vectorisation and OpenMP parallelism on a 2D stencil.</p>
         <ul class="tags"><li>C</li><li>OpenMP</li><li>SIMD</li></ul>
       </article>
     </div>
 
-    <!-- <h2>Skills</h2>
+    <h2>Toolbox</h2>
     <dl class="rows">
       <div class="row"><dt>Languages</dt><dd>C++, C, Python, CUDA, Rust, Haskell, Java</dd></div>
-      <div class="row"><dt>Tools</dt><dd>CMake, BDD libraries, Nsight Compute, OpenMP, LaTeX</dd></div>
-      <div class="row"><dt>Areas</dt><dd>Reactive synthesis, program analysis, compilers, GPU programming, ML systems</dd></div>
-    </dl> -->
+      <div class="row"><dt>Tools</dt><dd>CMake, BDD libraries, Nsight Compute, OpenMP, TVM, ChampSim, LaTeX</dd></div>
+    </dl>
     <footer>
       <span>Abhilasha Sharma Suman · IIT Bombay</span>
-      <span>Updated October 2026</span>
+      <span>Updated December 2026</span>
     </footer>
   </main>
 </div>
